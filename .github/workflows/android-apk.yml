@@ -39,12 +39,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Check .env exists
+      - name: Create app environment file from repository secret
+        env:
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
         run: |
-          if [ ! -f .env ]; then
-            echo "Missing .env file. Add GROK_API_KEY in a root .env file before building."
+          if [ -z "$GROK_API_KEY" ]; then
+            echo "Missing GitHub Actions secret GROK_API_KEY. Add a Groq API key as a repository secret, then run this workflow again."
             exit 1
           fi
+          printf 'GROK_API_KEY=%s\\n' "$GROK_API_KEY" > .env
 
       - name: Build release APK
         run: flutter build apk --release
