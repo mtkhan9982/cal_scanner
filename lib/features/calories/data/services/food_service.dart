@@ -7,12 +7,16 @@ import 'package:http/http.dart' as http;
 import '../models/food_item.dart';
 
 class FoodService {
-  String get _apiKey => dotenv.env['GROK_API_KEY'] ?? '';
+  String get _apiKey => dotenv.env['GROQ_API_KEY'] ?? '';
 
   Future<Either<String, FoodItem>> detectFoodAndCalories(File imageFile) async {
     try {
       if (!imageFile.existsSync()) {
         return Left('File not found: ${imageFile.path}');
+      }
+
+      if (_apiKey.isEmpty) {
+        return Left('Missing GROQ_API_KEY');
       }
 
       final imageBytes = await imageFile.readAsBytes();
@@ -26,7 +30,7 @@ class FoodService {
         },
         body: jsonEncode({
           'model':
-              'meta-llama/llama-4-scout-17b-16e-instruct', // free vision model
+              'qwen/qwen3.8-27b', // free vision model
           'messages': [
             {
               'role': 'user',
@@ -46,7 +50,8 @@ class FoodService {
               ],
             },
           ],
-          'max_tokens': 200,
+          'max_completion_tokens': 300,
+          'response_format': {'type': 'json_object'},
         }),
       );
 
