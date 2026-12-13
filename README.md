@@ -77,7 +77,7 @@ Cal AI is a Flutter mobile app that uses artificial intelligence to make calorie
 | Layer            | Technology         |
 | ---------------- | ------------------ |
 | Framework        | Flutter (Dart)     |
-| AI / NLP         | Grok AI            |
+| AI / NLP         | Groq AI            |
 | State Management | Cubit              |
 | Local Storage    | Shared Preferences |
 | UI Components    | Material Design 3  |
@@ -107,10 +107,10 @@ flutter pub get
 
 **3. Configure environment variables**
 
-Add your API key to the `.env` file in the root directory:
+Create a Groq API key and add it to the `.env` file in the root directory:
 
 ```env
-GROK_API_KEY=your_api_key_here
+GROQ_API_KEY=your_api_key_here
 ```
 
 **4. Run the app**
